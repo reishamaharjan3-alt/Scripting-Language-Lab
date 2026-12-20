@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Characters</title>
+</head>
+<body>
+    <h2>Remove Characters from a String</h2>
+
+    <script>
+        function removeCharacters(str, n) {
+            return str.slice(n);
+        }
+
+        let str = prompt("Enter a string:");
+        let n = parseInt(prompt("Enter number of characters to remove:"));
+
+        document.write("Original String: " + str + "<br>");
+        document.write("Characters to Remove: " + n + "<br>");
+        document.write("Result: " + removeCharacters(str, n));
+    </script>
+</body>
+</html>
