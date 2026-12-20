@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Array</title>
+</head>
+<body>
+    <h2>Sort the Items of an Array</h2>
+
+    <script>
+        let arr = [3, 8, 7, 6, 5, -4, 3, 2, 1];
+
+        document.write("Original Array: " + arr);
+        document.write("<br><br>");
+
+        arr.sort(function(a, b) {
+            return a - b;
+        });
+
+        document.write("Sorted Array: " + arr);
+    </script>
+</body>
+</html>
