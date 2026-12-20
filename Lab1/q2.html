@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alphabetical Order</title>
+</head>
+<body>
+    <h2>Arrange String in Alphabetical Order</h2>
+
+    <script>
+        function alphabeticalOrder(str) {
+            return str.split("").sort().join("");
+        }
+
+        let str = "javascript";
+
+        document.write("Original String: " + str);
+        document.write("<br>");
+        document.write("Sorted String: " + alphabeticalOrder(str));
+    </script>
+</body>
+</html>
