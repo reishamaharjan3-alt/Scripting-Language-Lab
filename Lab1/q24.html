@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dog Object</title>
+</head>
+<body>
+    <h2>JavaScript Dog Object</h2>
+
+    <script>
+        let dog = {};
+
+        console.log("Empty Dog Object:", dog);
+
+        dog.name = "Bruno";
+        dog.legs = 4;
+        dog.color = "Brown";
+        dog.age = 3;
+
+        dog.bark = function() {
+            return "woof woof";
+        };
+
+        document.write("Name: " + dog.name + "<br>");
+        document.write("Legs: " + dog.legs + "<br>");
+        document.write("Color: " + dog.color + "<br>");
+        document.write("Age: " + dog.age + "<br>");
+        document.write("Bark: " + dog.bark() + "<br>");
+
+        dog.breed = "Labrador";
+
+        dog.getDogInfo = function() {
+            return this.name + " is a " + this.age +
+                " year old " + this.color + " " + this.breed;
+        };
+
+        document.write("Breed: " + dog.breed + "<br>");
+        document.write("Dog Information: " + dog.getDogInfo());
+
+        console.log(dog);
+    </script>
+</body>
+</html>
