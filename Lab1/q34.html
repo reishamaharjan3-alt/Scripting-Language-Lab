@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Information</title>
+</head>
+<body>
+    <h2>Browser Object Model (BOM)</h2>
+
+    <button onclick="showInfo()">Update Information</button>
+
+    <p id="agent"></p>
+    <p id="language"></p>
+    <p id="platform"></p>
+    <p id="status"></p>
+
+    <script>
+        function showInfo() {
+            document.getElementById("agent").textContent =
+                "User Agent: " + navigator.userAgent;
+
+            document.getElementById("language").textContent =
+                "Browser Language: " + navigator.language;
+
+            document.getElementById("platform").textContent =
+                "Platform: " + navigator.platform;
+
+            document.getElementById("status").textContent =
+                "Online Status: " +
+                (navigator.onLine ? "Online" : "Offline");
+        }
+
+        showInfo();
+    </script>
+</body>
+</html>
