@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Weekend</title>
+</head>
+<body>
+    <h2>Check Whether a Date is a Weekend</h2>
+
+    <script>
+        function isWeekend(date) {
+            let day = new Date(date).getUTCDay();
+
+            if (day === 0 || day === 6) {
+                return "It is a weekend.";
+            } else {
+                return "It is a weekday.";
+            }
+        }
+
+        let date = prompt("Enter a date (YYYY-MM-DD):");
+
+        document.write("Entered Date: " + date + "<br>");
+        document.write("Result: " + isWeekend(date));
+    </script>
+</body>
+</html>
