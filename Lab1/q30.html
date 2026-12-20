@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Countries List</title>
+</head>
+<body>
+    <h2>List of 50 Countries</h2>
+
+    <div id="container"></div>
+
+    <script>
+        let countries = [
+            "Nepal", "India", "China", "Japan", "Australia", "Canada",
+            "USA", "UK", "France", "Germany", "Italy", "Spain",
+            "Brazil", "Argentina", "Russia", "Thailand", "Bhutan", "Bangladesh",
+            "Pakistan", "Sri Lanka", "Maldives", "Indonesia", "Malaysia", "Singapore",
+            "Vietnam", "Philippines", "South Korea", "North Korea", "Mexico", "Egypt",
+            "Kenya", "South Africa", "Nigeria", "Turkey", "Saudi Arabia", "Qatar",
+            "UAE", "Oman", "Kuwait", "Iran", "Iraq", "Switzerland",
+            "Sweden", "Norway", "Denmark", "Finland", "Belgium", "Portugal",
+            "New Zealand", "Netherlands"
+        ];
+
+        document.body.style.textAlign = "center";
+
+        let container = document.getElementById("container");
+
+        container.style.display = "grid";
+        container.style.gridTemplateColumns = "repeat(6, 1fr)";
+        container.style.gap = "5px";
+        container.style.margin = "20px";
+
+        countries.forEach(function(country) {
+            let box = document.createElement("div");
+
+            box.textContent = country;
+            box.style.border = "1px solid black";
+            box.style.padding = "20px";
+            box.style.backgroundColor = "lightblue";
+            box.style.fontFamily = "Arial";
+
+            container.appendChild(box);
+        });
+    </script>
+</body>
+</html>
