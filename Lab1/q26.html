@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Most Frequent Words</title>
+</head>
+<body>
+    <h2>Ten Most Frequent Words</h2>
+
+    <script>
+        function tenMostFrequentWords(str) {
+            let words = str.toLowerCase().match(/\b\w+\b/g) || [];
+            let frequency = Object.create(null);
+
+            for (let word of words) {
+                frequency[word] = (frequency[word] || 0) + 1;
+            }
+
+            let result = Object.entries(frequency);
+
+            result.sort(function(a, b) {
+                return b[1] - a[1];
+            });
+
+            return result.slice(0, 10);
+        }
+
+        let str = prompt("Enter a sentence or paragraph:");
+
+        if (str !== null) {
+            let result = tenMostFrequentWords(str);
+
+            document.write("<h3>Word Frequency</h3>");
+
+            for (let item of result) {
+                document.write(item[0] + ": " + item[1] + "<br>");
+            }
+        }
+    </script>
+</body>
+</html>
