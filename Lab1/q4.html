@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Capitalize First Letter</title>
+</head>
+<body>
+    <h2>Capitalize First Letter of Each Word</h2>
+
+    <script>
+        function capitalizeWords(str) {
+            return str.split(" ").map(word =>
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(" ");
+        }
+
+        let str = "welcome to javascript programming";
+
+        document.write("Original String: " + str);
+        document.write("<br>");
+        document.write("Converted String: " + capitalizeWords(str));
+    </script>
+</body>
+</html>
