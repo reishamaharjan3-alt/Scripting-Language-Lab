@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compare Two Integers</title>
+</head>
+<body>
+    <h2>Find Larger and Smaller Integer</h2>
+
+    <script>
+        let a = parseInt(prompt("Enter first integer:"));
+        let b = parseInt(prompt("Enter second integer:"));
+
+        document.write("First Integer: " + a + "<br>");
+        document.write("Second Integer: " + b + "<br>");
+
+        if (a > b) {
+            document.write("Larger Integer: " + a + "<br>");
+            document.write("Smaller Integer: " + b);
+        } else if (b > a) {
+            document.write("Larger Integer: " + b + "<br>");
+            document.write("Smaller Integer: " + a);
+        } else {
+            document.write("Both integers are equal.");
+        }
+    </script>
+</body>
+</html>
