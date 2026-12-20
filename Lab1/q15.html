@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Choices</title>
+</head>
+<body>
+    <h2>Display Color Choices</h2>
+
+    <script>
+        let color = ["Blue", "Green", "Red", "Orange",
+                     "Violet", "Indigo", "Yellow"];
+
+        let o = ["th", "st", "nd", "rd"];
+
+        for (let i = 0; i < color.length; i++) {
+            let n = i + 1;
+            let suffix = o[n] || o[0];
+
+            document.write(n + suffix + " choice is "
+                           + color[i] + ".<br>");
+        }
+    </script>
+</body>
+</html>
