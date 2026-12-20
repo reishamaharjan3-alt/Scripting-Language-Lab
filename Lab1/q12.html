@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Array</title>
+</head>
+<body>
+    <h2>Check Whether Input is an Array</h2>
+
+    <script>
+        function isArray(input) {
+            return Array.isArray(input);
+        }
+
+        let input1 = [10, 20, 30];
+        let input2 = "Hello";
+
+        document.write("Input: [10, 20, 30]<br>");
+        document.write("Is Array: " + isArray(input1));
+
+        document.write("<br><br>");
+
+        document.write("Input: Hello<br>");
+        document.write("Is Array: " + isArray(input2));
+    </script>
+</body>
+</html>
