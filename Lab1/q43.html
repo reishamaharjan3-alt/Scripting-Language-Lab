@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        form {
+            width: 400px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input:not([type="radio"]), select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 12px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background-color: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <form onsubmit="return validateForm()" novalidate>
+
+        <h2>Registration Form</h2>
+
+        <label>Name:</label>
+        <input type="text" id="name">
+
+        <label>Address:</label>
+        <textarea id="address"></textarea>
+
+        <label>Username:</label>
+        <input type="text" id="username">
+
+        <label>Email:</label>
+        <input type="email" id="email">
+
+        <label>Password:</label>
+        <input type="password" id="password">
+
+        <label>Website:</label>
+        <input type="url" id="website">
+
+        <label>Phone:</label>
+        <input type="text" id="phone">
+
+        <label>Gender:</label><br>
+
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+
+        <br><br>
+
+        <label>Course:</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="BCA">BCA</option>
+            <option value="BBA">BBA</option>
+            <option value="BBS">BBS</option>
+            <option value="BIT">BIT</option>
+        </select>
+
+        <button type="submit">Submit</button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let address = document.getElementById("address").value.trim();
+            let username = document.getElementById("username").value;
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let phone = document.getElementById("phone").value;
+            let gender = document.querySelector(
+                'input[name="gender"]:checked'
+            );
+            let course = document.getElementById("course").value;
+            let message = document.getElementById("message");
+
+            message.style.color = "red";
+
+            if (name === "" || /[0-9]/.test(name)) {
+                message.textContent =
+                    "Name must not be empty or contain numbers.";
+                return false;
+            }
+
+            if (address === "") {
+                message.textContent = "Address is required.";
+                return false;
+            }
+
+            if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                message.textContent = "Invalid username.";
+                return false;
+            }
+
+            if (email === "" || !email.includes("@")) {
+                message.textContent = "Invalid email address.";
+                return false;
+            }
+
+            if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).{8,}$/.test(password)) {
+                message.textContent =
+                    "Password must contain at least 8 characters, uppercase, lowercase, number and special character.";
+                return false;
+            }
+
+            if (!/^(98|97|96)[0-9]*$/.test(phone)) {
+                message.textContent =
+                    "Phone must contain only numbers and start with 98, 97 or 96.";
+                return false;
+            }
+
+            if (!gender) {
+                message.textContent = "Please select gender.";
+                return false;
+            }
+
+            if (course === "") {
+                message.textContent = "Please select a course.";
+                return false;
+            }
+
+            message.style.color = "green";
+            message.textContent = "Form submitted successfully!";
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>
