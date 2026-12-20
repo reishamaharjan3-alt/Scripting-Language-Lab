@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Blank String</title>
+</head>
+<body>
+    <h2>Check Whether a String is Blank</h2>
+
+    <script>
+        function isBlank(str) {
+            if (str.trim() === "") {
+                return "The string is blank.";
+            } else {
+                return "The string is not blank.";
+            }
+        }
+
+        let str = prompt("Enter a string:");
+
+        if (str !== null) {
+            document.write("Entered String: " + str + "<br>");
+            document.write("Result: " + isBlank(str));
+        }
+    </script>
+</body>
+</html>
