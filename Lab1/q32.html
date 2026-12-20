@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Slider</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 500px;
+            height: 300px;
+            object-fit: cover;
+            border: 2px solid black;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>JavaScript Image Slider</h2>
+
+    <img id="slider" src="images/image1.jpg">
+
+    <br>
+
+    <button onclick="previousImage()">Previous</button>
+    <button onclick="nextImage()">Next</button>
+
+    <p id="counter">Image 1 of 5</p>
+
+    <script>
+        let images = [
+            "images/image1.jpg",
+            "images/image2.jpg",
+            "images/image3.jpg",
+            "images/image4.jpg",
+            "images/image5.jpg"
+        ];
+
+        let index = 0;
+
+        function showImage() {
+            document.getElementById("slider").src = images[index];
+
+            document.getElementById("counter").textContent =
+                "Image " + (index + 1) + " of " + images.length;
+        }
+
+        function nextImage() {
+            index++;
+
+            if (index >= images.length) {
+                index = 0;
+            }
+
+            showImage();
+        }
+
+        function previousImage() {
+            index--;
+
+            if (index < 0) {
+                index = images.length - 1;
+            }
+
+            showImage();
+        }
+    </script>
+</body>
+</html>
