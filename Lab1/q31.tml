@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Generator</title>
+</head>
+<body>
+    <h2>JavaScript Number Generator</h2>
+
+    <input type="number" id="number" placeholder="Enter a number">
+    <button onclick="generateNumbers()">Generate Numbers</button>
+
+    <div id="container"></div>
+
+    <script>
+        document.body.style.textAlign = "center";
+
+        let container = document.getElementById("container");
+
+        container.style.display = "grid";
+        container.style.gridTemplateColumns = "repeat(6, 80px)";
+        container.style.gap = "5px";
+        container.style.justifyContent = "center";
+        container.style.marginTop = "20px";
+
+        function isPrime(n) {
+            if (n < 2) {
+                return false;
+            }
+
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function generateNumbers() {
+            let n = Number(document.getElementById("number").value);
+
+            container.innerHTML = "";
+
+            if (!Number.isInteger(n) || n < 1) {
+                alert("Please enter a positive integer.");
+                return;
+            }
+
+            for (let i = 1; i <= n; i++) {
+                let box = document.createElement("div");
+
+                box.textContent = i;
+                box.style.padding = "15px";
+                box.style.fontSize = "20px";
+                box.style.fontWeight = "bold";
+
+                if (isPrime(i)) {
+                    box.style.backgroundColor = "red";
+                } else if (i % 2 === 0) {
+                    box.style.backgroundColor = "green";
+                } else {
+                    box.style.backgroundColor = "yellow";
+                }
+
+                container.appendChild(box);
+            }
+        }
+    </script>
+</body>
+</html>
