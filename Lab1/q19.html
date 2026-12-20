@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+</head>
+<body>
+    <h2>Age Calculator</h2>
+
+    <form>
+        <label>Enter Date of Birth:</label>
+        <input type="date" id="dob" required>
+
+        <button type="button" onclick="calculateAge()">
+            Calculate Age
+        </button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateAge() {
+            let dob = document.getElementById("dob").value;
+            let birthDate = new Date(dob);
+            let today = new Date();
+
+            if (!dob || birthDate > today) {
+                document.getElementById("result").innerHTML =
+                    "Please enter a valid date of birth.";
+                return;
+            }
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let month = today.getMonth() - birthDate.getMonth();
+
+            if (month < 0 || (month === 0 &&
+                today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Your age is " + age + " years.";
+        }
+    </script>
+</body>
+</html>
