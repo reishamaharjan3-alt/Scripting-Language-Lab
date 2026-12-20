@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geolocation API</title>
+</head>
+<body>
+    <h2>HTML5 Geolocation API</h2>
+
+    <button onclick="getLocation()">Get My Location</button>
+
+    <p id="result"></p>
+
+    <script>
+        let result = document.getElementById("result");
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                result.textContent = "Getting location...";
+
+                navigator.geolocation.getCurrentPosition(
+                    showPosition, showError
+                );
+            } else {
+                result.textContent =
+                    "Geolocation is not supported by this browser.";
+            }
+        }
+
+        function showPosition(position) {
+            result.innerHTML =
+                "Latitude: " + position.coords.latitude +
+                "<br>Longitude: " + position.coords.longitude;
+        }
+
+        function showError(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    result.textContent =
+                        "User denied location access.";
+                    break;
+
+                case error.POSITION_UNAVAILABLE:
+                    result.textContent =
+                        "Location information is unavailable.";
+                    break;
+
+                case error.TIMEOUT:
+                    result.textContent =
+                        "Location request timed out.";
+                    break;
+
+                default:
+                    result.textContent =
+                        "An unknown error occurred.";
+            }
+        }
+    </script>
+</body>
+</html>
