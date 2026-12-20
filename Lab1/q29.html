@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Generator</title>
+</head>
+<body>
+    <h2>Number Generator from 0 to 100</h2>
+
+    <div id="container"></div>
+
+    <script>
+        let container = document.getElementById("container");
+
+        document.body.style.textAlign = "center";
+
+        container.style.display = "grid";
+        container.style.gridTemplateColumns = "repeat(6, 80px)";
+        container.style.gap = "5px";
+        container.style.justifyContent = "center";
+
+        function isPrime(n) {
+            if (n < 2) {
+                return false;
+            }
+
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        for (let i = 0; i <= 100; i++) {
+            let box = document.createElement("div");
+
+            box.textContent = i;
+            box.style.padding = "15px";
+            box.style.fontSize = "20px";
+            box.style.fontWeight = "bold";
+
+            if (isPrime(i)) {
+                box.style.backgroundColor = "red";
+            } else if (i % 2 === 0) {
+                box.style.backgroundColor = "green";
+            } else {
+                box.style.backgroundColor = "yellow";
+            }
+
+            container.appendChild(box);
+        }
+    </script>
+</body>
+</html>
