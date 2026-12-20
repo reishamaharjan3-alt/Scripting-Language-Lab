@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smallest Number</title>
+</head>
+<body>
+    <h2>Smallest Number in an Array</h2>
+
+    <script>
+        let n = parseInt(prompt("Enter number of integers:"));
+        let arr = [];
+
+        for (let i = 0; i < n; i++) {
+            arr[i] = parseInt(prompt("Enter integer " + (i + 1)));
+        }
+
+        let smallest = Math.min(...arr);
+
+        document.write("Array: " + arr.join(", "));
+        document.write("<br>");
+        document.write("Smallest Number: " + smallest);
+    </script>
+</body>
+</html>
