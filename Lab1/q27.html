@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation</title>
+</head>
+<body>
+    <h2>JavaScript DOM Manipulation</h2>
+
+    <p id="p1">First Paragraph</p>
+    <p id="p2">Second Paragraph</p>
+    <p id="p3">Third Paragraph</p>
+    <p id="p4">Paragraph</p>
+
+    <script>
+        // Get the first paragraph using tag name
+        let first = document.querySelector("p");
+        console.log(first);
+
+        // Get each paragraph using ID
+        console.log(document.querySelector("#p1"));
+        console.log(document.querySelector("#p2"));
+        console.log(document.querySelector("#p3"));
+        console.log(document.querySelector("#p4"));
+
+        // Get all paragraphs
+        let paragraphs = document.querySelectorAll("p");
+
+        // Display text content in console
+        paragraphs.forEach(function(p) {
+            console.log(p.textContent);
+        });
+
+        // Change fourth paragraph text
+        paragraphs[3].textContent = "Fourth Paragraph";
+
+        // Set ID and class using different methods
+        paragraphs[0].setAttribute("id", "first");
+        paragraphs[0].setAttribute("class", "paragraph");
+
+        paragraphs[1].id = "second";
+        paragraphs[1].className = "paragraph";
+
+        paragraphs[2].id = "third";
+        paragraphs[2].classList.add("paragraph");
+
+        paragraphs[3].id = "fourth";
+        paragraphs[3].className = "paragraph";
+
+        let names = ["First", "Second", "Third", "Fourth"];
+
+        // Apply styles and change text content
+        paragraphs.forEach(function(p, index) {
+            p.textContent = names[index] + " Paragraph";
+            p.style.backgroundColor = "lightgray";
+            p.style.border = "1px solid black";
+            p.style.fontSize = "20px";
+            p.style.fontFamily = "Arial";
+            p.style.padding = "10px";
+
+            if (index % 2 === 0) {
+                p.style.color = "green";
+            } else {
+                p.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
