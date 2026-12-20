@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Challenge</title>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>JavaScript Challenge <span id="year">2026</span></h1>
+        <h2>7 Days of JavaScript Challenge</h2>
+
+        <p id="datetime"></p>
+
+        <ul>
+            <li>Python Challenge Done</li>
+            <li>JavaScript Challenge Ongoing</li>
+            <li>React Challenge Coming</li>
+            <li>Full Stack Challenge Coming</li>
+            <li>Data Analysis Challenge Coming</li>
+            <li>React Native Challenge Coming</li>
+            <li>Machine Learning Challenge Coming</li>
+        </ul>
+    </div>
+
+    <script>
+        let wrapper = document.querySelector(".wrapper");
+        wrapper.style.textAlign = "center";
+        wrapper.style.width = "60%";
+        wrapper.style.margin = "auto";
+        wrapper.style.fontFamily = "Arial";
+
+        let year = document.getElementById("year");
+        year.style.fontSize = "70px";
+
+        let datetime = document.getElementById("datetime");
+        datetime.style.padding = "10px";
+
+        function randomColor() {
+            return "rgb(" +
+                Math.floor(Math.random() * 256) + "," +
+                Math.floor(Math.random() * 256) + "," +
+                Math.floor(Math.random() * 256) + ")";
+        }
+
+        function update() {
+            year.style.color = randomColor();
+            datetime.style.backgroundColor = randomColor();
+            datetime.textContent = new Date().toLocaleString();
+        }
+
+        update();
+        setInterval(update, 1000);
+
+        let challenges = document.querySelectorAll("li");
+
+        challenges.forEach(function(item) {
+            item.style.listStyle = "none";
+            item.style.padding = "15px";
+            item.style.margin = "5px";
+            item.style.textAlign = "left";
+
+            if (item.textContent.includes("Done")) {
+                item.style.backgroundColor = "green";
+            } else if (item.textContent.includes("Ongoing")) {
+                item.style.backgroundColor = "yellow";
+            } else {
+                item.style.backgroundColor = "red";
+            }
+        });
+    </script>
+</body>
+</html>
