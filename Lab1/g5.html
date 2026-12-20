@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Current Date</title>
+</head>
+<body>
+    <h2>Current Date in Different Formats</h2>
+
+    <script>
+        let today = new Date();
+
+        let dd = String(today.getDate()).padStart(2, "0");
+        let mm = String(today.getMonth() + 1).padStart(2, "0");
+        let yyyy = today.getFullYear();
+
+        document.write("MM-DD-YYYY: " + mm + "-" + dd + "-" + yyyy);
+        document.write("<br>");
+        document.write("MM/DD/YYYY: " + mm + "/" + dd + "/" + yyyy);
+        document.write("<br>");
+        document.write("DD-MM-YYYY: " + dd + "-" + mm + "-" + yyyy);
+        document.write("<br>");
+        document.write("DD/MM/YYYY: " + dd + "/" + mm + "/" + yyyy);
+    </script>
+</body>
+</html>
