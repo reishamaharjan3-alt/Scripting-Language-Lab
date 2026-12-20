@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Window Control</title>
+</head>
+<body>
+    <h2>Browser Window Control</h2>
+
+    <button onclick="openWindow()">Open Window</button>
+    <button onclick="closeWindow()">Close Window</button>
+    <button onclick="resizeWindow()">Resize Window</button>
+
+    <h3>Browser Window Information</h3>
+
+    <p id="info"></p>
+
+    <script>
+        let newWindow;
+
+        function openWindow() {
+            newWindow = window.open(
+                "", "", "width=500,height=400"
+            );
+
+            if (newWindow) {
+                newWindow.document.write("<h2>New Browser Window</h2>");
+            } else {
+                alert("Please allow pop-ups.");
+            }
+        }
+
+        function closeWindow() {
+            if (newWindow && !newWindow.closed) {
+                newWindow.close();
+            }
+        }
+
+        function resizeWindow() {
+            if (newWindow && !newWindow.closed) {
+                newWindow.resizeTo(700, 500);
+            } else {
+                alert("Open a window first.");
+            }
+        }
+
+        function showInfo() {
+            document.getElementById("info").innerHTML =
+                "Inner Width: " + window.innerWidth + " px<br>" +
+                "Inner Height: " + window.innerHeight + " px<br>" +
+                "Outer Width: " + window.outerWidth + " px<br>" +
+                "Outer Height: " + window.outerHeight + " px";
+        }
+
+        showInfo();
+        window.addEventListener("resize", showInfo);
+    </script>
+</body>
+</html>
