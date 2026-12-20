@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reverse a Number</title>
+</head>
+<body>
+    <h2>Reverse a Number</h2>
+
+    <script>
+        function reverseNumber(num) {
+            return Number(num.toString().split("").reverse().join(""));
+        }
+
+        let num = 12345;
+
+        document.write("Original Number: " + num);
+        document.write("<br>");
+        document.write("Reversed Number: " + reverseNumber(num));
+    </script>
+</body>
+</html>
