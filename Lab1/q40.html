@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin: 20px auto;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Cookie Management System</h2>
+
+    <input type="text" id="key" placeholder="Enter Key">
+    <input type="text" id="value" placeholder="Enter Value">
+
+    <br><br>
+
+    <button onclick="storeCookie()">Store Cookie</button>
+    <button onclick="readCookie()">Read Cookie</button>
+    <button onclick="displayCookies()">Display All</button>
+    <button onclick="deleteCookie()">Delete Cookie</button>
+    <button onclick="deleteAll()">Delete All</button>
+
+    <p id="message"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Key</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody id="cookieTable"></tbody>
+    </table>
+
+    <script>
+        function getCookies() {
+            if (!document.cookie) return [];
+
+            return document.cookie.split("; ").map(cookie => {
+                let index = cookie.indexOf("=");
+                return [
+                    decodeURIComponent(cookie.substring(0, index)),
+                    decodeURIComponent(cookie.substring(index + 1))
+                ];
+            });
+        }
+
+        function message(text) {
+            document.getElementById("message").textContent = text;
+        }
+
+        function storeCookie() {
+            let key = document.getElementById("key").value.trim();
+            let value = document.getElementById("value").value;
+
+            if (key === "" || value === "") {
+                message("Please enter key and value.");
+                return;
+            }
+
+            document.cookie = encodeURIComponent(key) + "=" +
+                encodeURIComponent(value) + "; max-age=86400; path=/";
+
+            message("Cookie stored successfully.");
+            displayCookies();
+        }
+
+        function readCookie() {
+            let key = document.getElementById("key").value.trim();
+
+            let cookie = getCookies().find(c => c[0] === key);
+
+            if (cookie) {
+                message("Cookie Value: " + cookie[1]);
+            } else {
+                message("Cookie not found.");
+            }
+        }
+
+        function displayCookies() {
+            let table = document.getElementById("cookieTable");
+            table.innerHTML = "";
+
+            getCookies().forEach(cookie => {
+                let row = table.insertRow();
+                row.insertCell(0).textContent = cookie[0];
+                row.insertCell(1).textContent = cookie[1];
+            });
+        }
+
+        function deleteCookie() {
+            let key = document.getElementById("key").value.trim();
+
+            if (key === "") {
+                message("Please enter a key.");
+                return;
+            }
+
+            document.cookie = encodeURIComponent(key) +
+                "=; max-age=0; path=/";
+
+            message("Cookie deletion requested.");
+            displayCookies();
+        }
+
+        function deleteAll() {
+            getCookies().forEach(cookie => {
+                document.cookie = encodeURIComponent(cookie[0]) +
+                    "=; max-age=0; path=/";
+            });
+
+            message("All lab cookies deleted.");
+            displayCookies();
+        }
+
+        displayCookies();
+    </script>
+
+</body>
+</html>
