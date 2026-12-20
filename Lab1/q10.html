@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest Integer in an Array</title>
+</head>
+<body>
+    <h2>Find Largest Integer in an Array</h2>
+
+    <script>
+        let numbers = [25, 15, 40, 85, 30];
+
+        let largest = numbers[0];
+
+        for (let i = 1; i < numbers.length; i++) {
+            if (numbers[i] > largest) {
+                largest = numbers[i];
+            }
+        }
+
+        document.write("Array: " + numbers.join(", "));
+        document.write("<br>");
+        document.write("Largest Integer: " + largest);
+    </script>
+</body>
+</html>
