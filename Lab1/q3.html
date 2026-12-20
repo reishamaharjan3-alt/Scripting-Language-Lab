@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Count Vowels</title>
+</head>
+<body>
+    <h2>Count Vowels in a String</h2>
+
+    <script>
+        function countVowels(str) {
+            let count = 0;
+            for (let char of str.toLowerCase()) {
+                if ("aeiou".includes(char)) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        let str = "JavaScript";
+
+        document.write("Original String: " + str);
+        document.write("<br>");
+        document.write("Number of Vowels: " + countVowels(str));
+    </script>
+</body>
+</html>
