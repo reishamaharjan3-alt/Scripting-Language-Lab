@@ -5,7 +5,9 @@ interface Vehicle {
 }
 
 class Car implements Vehicle {
-    private $make, $model, $year;
+    private $make;
+    private $model;
+    private $year;
 
     public function setMake($make) {
         $this->make = $make;
@@ -36,9 +38,9 @@ class Car implements Vehicle {
     }
 
     public function displayInfo() {
-        echo "Make: $this->make<br>";
-        echo "Model: $this->model<br>";
-        echo "Year: $this->year<br>";
+        echo "Make: " . $this->make . "<br>";
+        echo "Model: " . $this->model . "<br>";
+        echo "Year: " . $this->year . "<br>";
     }
 
     public function getDescription() {
@@ -74,7 +76,7 @@ $car->setYear(2024);
 echo "<h3>Car Information</h3>";
 $car->start();
 $car->displayInfo();
-echo $car->getDescription()."<br>";
+echo $car->getDescription() . "<br>";
 $car->startEngine();
 $car->stopEngine();
 
@@ -86,7 +88,8 @@ $electric->batteryCapacity = 75;
 
 echo "<h3>Electric Car Information</h3>";
 $electric->displayInfo();
-echo "Battery Capacity: ".$electric->batteryCapacity." kWh<br>";
-echo $electric->getDescription()."<br>";
+echo "Battery Capacity: " .
+     $electric->batteryCapacity . " kWh<br>";
+echo $electric->getDescription() . "<br>";
 $electric->charge();
 ?>
