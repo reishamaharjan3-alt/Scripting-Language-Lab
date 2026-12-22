@@ -1,0 +1,4 @@
+BCA stands for Bachelor of Computer Applications.
+It is a four-year undergraduate program that focuses
+on programming, database management, networking,
+web development and software development.
